@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<meta name="theme-color" content="#1a4a6e">
+<title>Jay Thakur — Integration Engineer | ERP & Enterprise Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0ede6; --ink: #111410; --accent: #1a4a6e; --accent2: #d4e4f0;
+  --muted: #7a7b74; --card: #e8e4db; --line: rgba(17,20,16,0.12); --pulse: #2789ae;
+  --space-xs: clamp(8px,1.5vw,12px); --space-sm: clamp(12px,2vw,20px);
+  --space-md: clamp(20px,3vw,32px);  --space-lg: clamp(32px,5vw,64px);
+  --space-xl: clamp(48px,7vw,100px);
+  --pad-x: clamp(16px,5vw,80px); --pad-y: clamp(48px,8vw,120px);
+  --nav-h: clamp(56px,8vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-size:clamp(14px,1.5vw,16px);line-height:1.6;overflow-x:hidden;min-width:280px}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:50;opacity:0.4}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(30px,6vw,84px);line-height:1.05;letter-spacing:-0.02em;color:var(--ink);margin-bottom:var(--space-md)}
+h1 em{font-style:italic;color:var(--accent)}
+h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,4vw,52px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:var(--space-sm)}
+h3{font-family:'DM Serif Display',serif;font-size:clamp(17px,2.2vw,26px);letter-spacing:-0.01em}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:clamp(9px,1.2vw,12px);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-xs);display:flex;align-items:center;gap:10px}
+.section-eyebrow::after{content:'';height:1px;width:36px;background:var(--accent);flex-shrink:0}
+.section-desc{font-size:clamp(13px,1.6vw,17px);color:var(--muted);max-width:560px;margin-bottom:var(--space-lg);line-height:1.75}
+.tag{font-family:'DM Mono',monospace;font-size:clamp(9px,1vw,11px);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;background:var(--accent2);color:var(--accent);border-radius:100px;font-weight:500;white-space:nowrap}
+.btn-primary{padding:clamp(10px,1.5vw,14px) clamp(16px,2.5vw,28px);background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:clamp(13px,1.4vw,15px);font-weight:600;border-radius:4px;text-decoration:none;transition:background .2s,transform .15s;display:inline-block;white-space:nowrap}
+.btn-primary:hover{background:#133a57;transform:translateY(-1px)}
+.btn-outline{padding:clamp(10px,1.5vw,14px) clamp(16px,2.5vw,28px);background:transparent;color:var(--ink);border:1.5px solid var(--ink);cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:clamp(13px,1.4vw,15px);font-weight:600;border-radius:4px;text-decoration:none;transition:background .2s,transform .15s;display:inline-block;white-space:nowrap}
+.btn-outline:hover{background:var(--ink);color:var(--bg);transform:translateY(-1px)}
+.border-top{border-top:1px solid var(--line)}
+
+/* NAV */
+nav.main-nav{position:fixed;top:0;left:0;right:0;z-index:9000;height:var(--nav-h);padding:0 var(--pad-x);display:flex;justify-content:space-between;align-items:center;background:rgba(240,237,230,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:'DM Mono',monospace;font-size:clamp(10px,1.3vw,13px);font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;flex-shrink:0}
+.nav-links{display:flex;gap:clamp(14px,2.2vw,36px);list-style:none;align-items:center}
+.nav-links a{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,12px);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:8px;background:none;border:none;flex-shrink:0;width:40px;height:40px;position:relative;z-index:9001}
+.nav-burger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s ease,opacity .3s ease;pointer-events:none}
+.nav-burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.is-open span:nth-child(2){opacity:0}
+.nav-burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* DRAWER */
+.nav-drawer{position:fixed;top:var(--nav-h);left:0;right:0;z-index:8900;background:var(--bg);border-bottom:2px solid var(--accent);box-shadow:0 8px 32px rgba(17,20,16,.12);overflow:hidden;max-height:0;transition:max-height .38s cubic-bezier(.4,0,.2,1)}
+.nav-drawer.is-open{max-height:600px}
+.nav-drawer-inner{padding:8px var(--pad-x) 20px}
+.nav-drawer a{font-family:'DM Mono',monospace;font-size:clamp(13px,3.5vw,15px);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;transition:color .2s}
+.nav-drawer a::before{content:'>';font-size:11px;color:var(--accent);opacity:0;transition:opacity .2s;flex-shrink:0}
+.nav-drawer a:hover::before,.nav-drawer a:active::before{opacity:1}
+.nav-drawer a:hover,.nav-drawer a:active{color:var(--ink)}
+.nav-drawer a:last-child{border-bottom:none}
+.nav-backdrop{position:fixed;inset:0;top:var(--nav-h);background:rgba(17,20,16,.35);z-index:8800;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.nav-backdrop.is-open{opacity:1;pointer-events:all}
+
+/* HERO */
+.hero{min-height:100svh;padding-top:calc(var(--nav-h) + var(--space-lg));padding-left:var(--pad-x);padding-right:var(--pad-x);padding-bottom:var(--space-xl);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);align-items:center;position:relative;overflow:hidden;max-width:1600px;margin:0 auto}
+.hero-bg-shape{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:clamp(200px,40vw,560px);height:clamp(200px,40vw,560px);border-radius:50% 30% 60% 40%/40% 60% 30% 50%;background:var(--accent2);opacity:.55;animation:morphBlob 8s ease-in-out infinite;z-index:0;pointer-events:none}
+@keyframes morphBlob{0%,100%{border-radius:50% 30% 60% 40%/40% 60% 30% 50%}33%{border-radius:30% 60% 40% 70%/60% 30% 70% 40%}66%{border-radius:60% 40% 30% 50%/30% 70% 40% 60%}}
+.hero-content{position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:clamp(9px,1.2vw,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-md)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--pulse);flex-shrink:0;animation:livePulse 2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-sub{font-size:clamp(13px,1.8vw,17px);color:var(--muted);max-width:480px;margin-bottom:var(--space-lg);line-height:1.7}
+.hero-ctas{display:flex;gap:var(--space-sm);flex-wrap:wrap}
+.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,20px)}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.5vw,28px) clamp(12px,2vw,24px);transition:transform .2s;animation:fadeUp .6s ease both}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-card:nth-child(1){animation-delay:.1s}.stat-card:nth-child(2){animation-delay:.2s}.stat-card:nth-child(3){animation-delay:.3s}.stat-card:nth-child(4){animation-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.stat-num{font-family:'DM Serif Display',serif;font-size:clamp(22px,3.5vw,42px);color:var(--accent);line-height:1;margin-bottom:5px}
+.stat-label{font-family:'DM Mono',monospace;font-size:clamp(8px,1vw,11px);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+section{padding:var(--pad-y) var(--pad-x);max-width:1400px;margin:0 auto}
+
+/* EXPERTISE */
+.expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.expertise-item{background:var(--bg);padding:clamp(22px,3.5vw,40px) clamp(18px,3vw,32px);transition:background .2s}
+.expertise-item:hover{background:var(--card)}
+.expertise-icon{font-size:clamp(20px,3vw,28px);margin-bottom:var(--space-sm);display:block}
+.expertise-item h3{font-size:clamp(15px,2vw,22px);margin-bottom:8px}
+.expertise-item p{font-size:clamp(12px,1.4vw,14px);color:var(--muted);line-height:1.65}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:clamp(22px,3.5vw,40px)}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.timeline-item{position:relative;margin-bottom:clamp(32px,5vw,56px)}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-dot{position:absolute;left:clamp(-28px,-3.5vw,-38px);top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
+.timeline-dot.current{background:var(--pulse);box-shadow:0 0 0 4px rgba(39,137,174,.2);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 4px rgba(39,137,174,.2)}50%{box-shadow:0 0 0 8px rgba(39,137,174,.08)}}
+.timeline-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.timeline-period{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,11px);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent2);padding:3px 10px;border-radius:100px}
+.timeline-location{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,11px);color:var(--muted)}
+.timeline-item h3{font-size:clamp(16px,2.2vw,24px);margin-bottom:4px}
+.timeline-company{font-size:clamp(12px,1.5vw,15px);font-weight:600;color:var(--accent);margin-bottom:12px}
+.timeline-body{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px) clamp(14px,3vw,32px);margin-top:14px}
+.timeline-body p{font-size:clamp(12px,1.5vw,15px);color:var(--muted);line-height:1.75;margin-bottom:14px}
+.timeline-achievements{list-style:none;display:flex;flex-direction:column;gap:10px}
+.timeline-achievements li{font-size:clamp(12px,1.4vw,14px);color:var(--ink);padding-left:20px;position:relative;line-height:1.6}
+.timeline-achievements li::before{content:'>';position:absolute;left:0;color:var(--accent);font-size:12px}
+.timeline-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* PROJECTS */
+.projects-list{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}
+.project-row{background:var(--bg);padding:clamp(18px,3vw,36px) clamp(14px,3.5vw,40px);display:grid;grid-template-columns:clamp(32px,5vw,60px) 1fr auto;gap:clamp(12px,2.5vw,32px);align-items:center;transition:background .2s;cursor:pointer;text-decoration:none;color:inherit}
+.project-row:hover{background:var(--card)}
+.project-num{font-family:'DM Mono',monospace;font-size:clamp(10px,1.3vw,13px);color:var(--accent);font-weight:500}
+.project-info h3{font-size:clamp(15px,2vw,22px);margin-bottom:5px}
+.project-info p{font-size:clamp(12px,1.4vw,14px);color:var(--muted);line-height:1.55}
+.project-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* SKILLS */
+.skills-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.skill-category h3{font-family:'DM Mono',monospace;font-size:clamp(10px,1.2vw,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-md);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.skill-bars{display:flex;flex-direction:column;gap:14px}
+.skill-bar-item{display:flex;flex-direction:column;gap:6px}
+.skill-bar-label{display:flex;justify-content:space-between;font-size:clamp(12px,1.4vw,14px);font-weight:500}
+.skill-bar-label span:last-child{font-family:'DM Mono',monospace;font-size:clamp(10px,1.2vw,12px);color:var(--muted)}
+.skill-bar-track{height:6px;background:rgba(17,20,16,0.12);border-radius:3px;overflow:hidden}
+.skill-bar-fill{height:100%;background:var(--accent);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.23,1,.32,1)}
+.skill-bar-fill.animate{transform:scaleX(1)}
+.tech-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-md)}
+.tech-pill{font-family:'DM Mono',monospace;font-size:clamp(10px,1.2vw,12px);padding:6px 12px;border:1.5px solid var(--line);border-radius:100px;color:var(--muted);transition:border-color .2s,color .2s;cursor:default}
+.tech-pill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* RESUME */
+.resume-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.resume-preview{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.resume-preview-header{background:var(--accent);padding:clamp(20px,3.5vw,36px);color:white}
+.resume-preview-header h3{font-family:'DM Serif Display',serif;font-size:clamp(18px,2.8vw,28px);margin-bottom:4px;color:white}
+.resume-preview-header p{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,12px);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.resume-preview-body{padding:clamp(18px,3vw,36px)}
+.resume-section-mini{margin-bottom:22px}
+.resume-section-mini h4{font-family:'DM Mono',monospace;font-size:clamp(8px,1.1vw,10px);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.resume-line{height:8px;background:var(--line);border-radius:4px;margin-bottom:8px}
+.resume-line.short{width:60%}.resume-line.shorter{width:40%}.resume-line.medium{width:80%}
+.resume-download-area{display:flex;flex-direction:column;gap:clamp(16px,2.5vw,28px)}
+.resume-download-area h3{font-family:'DM Serif Display',serif;font-size:clamp(22px,3vw,38px);letter-spacing:-.02em;line-height:1.15}
+.resume-download-area > p{font-size:clamp(12px,1.5vw,15px);color:var(--muted);line-height:1.75}
+.download-options{display:flex;flex-direction:column;gap:10px}
+.download-btn{display:flex;align-items:center;gap:14px;padding:clamp(12px,2vw,18px) clamp(14px,2.5vw,24px);border-radius:10px;text-decoration:none;border:1.5px solid var(--line);background:var(--bg);transition:all .2s;cursor:pointer}
+.download-btn:hover{border-color:var(--accent);background:var(--accent2);transform:translateX(4px)}
+.download-btn-icon{width:clamp(32px,4vw,40px);height:clamp(32px,4vw,40px);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,1.8vw,18px);flex-shrink:0}
+.download-btn-icon.pdf-icon{background:#fee2e2}.download-btn-icon.doc-icon{background:#dbeafe}.download-btn-icon.txt-icon{background:var(--accent2)}
+.download-btn-info{flex:1;min-width:0}
+.download-btn-info strong{display:block;font-size:clamp(12px,1.5vw,15px);font-weight:600;margin-bottom:2px}
+.download-btn-info span{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,11px);color:var(--muted);letter-spacing:.05em}
+.download-btn-arrow{font-size:18px;color:var(--accent);opacity:0;transition:opacity .2s,transform .2s;flex-shrink:0}
+.download-btn:hover .download-btn-arrow{opacity:1;transform:translateX(4px)}
+.resume-last-updated{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,11px);color:var(--muted);letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.resume-last-updated::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pulse);flex-shrink:0}
+
+/* ABOUT */
+#about{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center;max-width:1400px;margin:0 auto;padding:var(--pad-y) var(--pad-x)}
+.about-card-main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,48px) clamp(20px,3.5vw,40px);position:relative;overflow:hidden}
+.about-card-main::before{content:'';position:absolute;top:-40px;right:-40px;width:clamp(80px,15vw,160px);height:clamp(80px,15vw,160px);border-radius:50%;background:var(--accent2);opacity:.6}
+.avatar-placeholder{width:clamp(50px,7vw,80px);height:clamp(50px,7vw,80px);background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:clamp(20px,3vw,32px);color:white;margin-bottom:var(--space-md);position:relative;z-index:1}
+.about-card-main h3{font-size:clamp(17px,2.5vw,26px);margin-bottom:4px;position:relative;z-index:1}
+.role-label{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,12px);color:var(--accent);letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1;margin-bottom:var(--space-md)}
+.cert-badges{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.cert-badge{font-family:'DM Mono',monospace;font-size:clamp(8px,1vw,10px);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;background:var(--accent);color:#fff;border-radius:4px}
+.about-text p{font-size:clamp(13px,1.5vw,16px);color:var(--muted);line-height:1.8;margin-bottom:var(--space-sm)}
+.about-text p strong{color:var(--ink)}
+
+/* CONTACT */
+#contact{border-top:1px solid var(--line);text-align:center;max-width:720px;margin:0 auto;padding:var(--pad-y) var(--pad-x)}
+#contact h2{margin-bottom:var(--space-sm)}
+#contact > p{font-size:clamp(13px,1.7vw,17px);color:var(--muted);margin-bottom:var(--space-lg);line-height:1.7}
+.contact-links{display:flex;justify-content:center;gap:var(--space-sm);flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:clamp(18px,3vw,32px) var(--pad-x);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+footer p{font-family:'DM Mono',monospace;font-size:clamp(9px,1.1vw,12px);color:var(--muted);letter-spacing:.05em}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* BREAKPOINTS */
+@media(max-width:1200px){.expertise-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.nav-links{gap:clamp(10px,1.8vw,22px)}.project-row{grid-template-columns:38px 1fr}.project-tags{display:none}.expertise-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .nav-links{display:none}.nav-burger{display:flex}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:calc(var(--nav-h) + var(--space-md))}
+  .hero-bg-shape{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .expertise-grid{grid-template-columns:repeat(2,1fr)}
+  .project-row{grid-template-columns:34px 1fr;gap:12px}.project-tags{display:none}
+  .skills-wrapper{grid-template-columns:1fr;gap:var(--space-lg)}
+  #about{grid-template-columns:1fr}
+  .resume-wrapper{grid-template-columns:1fr}
+  .contact-links{flex-direction:column;align-items:center}
+  .contact-links a{width:100%;max-width:320px;text-align:center}
+  footer{flex-direction:column;text-align:center;gap:8px}
+}
+@media(max-width:600px){.expertise-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(2,1fr);gap:10px}.timeline{padding-left:24px}.timeline-dot{left:-30px}.timeline-body{padding:16px 18px}.about-card-main{padding:22px 18px}.resume-preview-header{padding:20px}.resume-preview-body{padding:18px 20px}}
+@media(max-width:480px){:root{--pad-x:16px}h1{font-size:clamp(26px,9vw,38px)}h2{font-size:clamp(22px,7.5vw,32px)}.hero-ctas{flex-direction:column}.hero-ctas a{width:100%;text-align:center}.hero-stats{gap:10px}.stat-num{font-size:clamp(20px,7vw,28px)}.timeline-meta{flex-direction:column;align-items:flex-start;gap:5px}.nav-logo{font-size:10px}}
+@media(max-width:360px){:root{--pad-x:12px}h1{font-size:clamp(22px,9vw,30px)}.hero-stats{gap:8px}.stat-num{font-size:20px}.expertise-grid{grid-template-columns:1fr}.project-row{grid-template-columns:28px 1fr;gap:8px}.cert-badges{flex-direction:column}.nav-logo{font-size:9px}.download-btn-info span{display:none}.timeline{padding-left:18px}.timeline-dot{left:-24px;width:10px;height:10px}}
+@media(hover:none) and (pointer:coarse){.btn-primary:hover,.btn-outline:hover{transform:none}.stat-card:hover{transform:none}.expertise-item:hover{background:var(--bg)}.project-row:hover{background:var(--bg)}.download-btn:hover{transform:none}.tech-pill:hover{border-color:var(--line);color:var(--muted)}.download-btn-arrow{opacity:1}.nav-drawer a{min-height:48px}.btn-primary,.btn-outline{min-height:48px;display:inline-flex;align-items:center;justify-content:center}.download-btn{min-height:56px}}
+@media print{nav.main-nav,.nav-drawer,.nav-backdrop,.hero-bg-shape{display:none!important}body{font-size:11pt;color:#000;background:#fff}h1,h2,h3{color:#000}.reveal{opacity:1!important;transform:none!important}section,#about,#contact{padding:20pt 0!important;max-width:100%!important}.expertise-grid{grid-template-columns:repeat(2,1fr)}.skills-wrapper,.resume-wrapper{grid-template-columns:1fr 1fr}#about{grid-template-columns:1fr 1fr!important}.timeline{padding-left:16pt}footer{border-top:1pt solid #ccc}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(forced-colors:active){.tag,.cert-badge,.timeline-period{border:1px solid ButtonText}.download-btn{border:1px solid ButtonText}.skill-bar-fill{forced-color-adjust:none;background:Highlight}}
+
+/* PROJECT MODAL */
+.project-row {
+  background: none;
+  border: none;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+}
+.project-arrow {
+  font-size: 18px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.project-row:hover .project-arrow { opacity: 1; transform: translate(3px,-3px); }
+.project-row:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Overlay */
+.proj-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px,4vw,40px);
+  background: rgba(17,20,16,0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.proj-overlay.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Modal */
+.proj-modal {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(17,20,16,0.25);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.proj-overlay.is-open .proj-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Modal header */
+.proj-modal-header {
+  padding: clamp(24px,4vw,36px) clamp(24px,4vw,40px) clamp(16px,2vw,20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.proj-modal-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.proj-modal-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(20px, 3vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.proj-modal-company {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.proj-modal-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  margin-top: 4px;
+}
+.proj-modal-close:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Modal body */
+.proj-modal-body {
+  padding: clamp(20px,3vw,32px) clamp(24px,4vw,40px) clamp(28px,4vw,44px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.proj-modal-overview {
+  font-size: clamp(14px,1.6vw,16px);
+  color: var(--muted);
+  line-height: 1.8;
+}
+.proj-modal-section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.proj-modal-section-label::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.proj-modal-achievements ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.proj-modal-achievements li {
+  font-size: clamp(13px,1.5vw,15px);
+  color: var(--ink);
+  padding-left: 22px;
+  position: relative;
+  line-height: 1.65;
+}
+.proj-modal-achievements li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  top: 3px;
+}
+.proj-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* Scrollbar styling */
+.proj-modal::-webkit-scrollbar { width: 6px; }
+.proj-modal::-webkit-scrollbar-track { background: transparent; }
+.proj-modal::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+@media (max-width: 480px) {
+  .proj-modal { border-radius: 16px; }
+  .proj-modal-header { padding: 20px 20px 16px; }
+  .proj-modal-body { padding: 16px 20px 24px; }
+}
+
+
+/* EDUCATION */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2.5vw, 28px);
+  margin-top: var(--space-lg);
+}
+.edu-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(24px, 3.5vw, 40px) clamp(20px, 3vw, 32px);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.edu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(17,20,16,0.1);
+}
+.edu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+.edu-card.featured::before { opacity: 1; background: linear-gradient(90deg, var(--accent), var(--pulse)); }
+.edu-degree-type {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(8px, 1vw, 10px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.edu-degree-badge {
+  background: var(--accent2);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: clamp(7px, 0.9vw, 9px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.edu-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(15px, 2vw, 21px);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.edu-institution {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: clamp(12px, 1.4vw, 14px);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.edu-location {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(9px, 1.1vw, 11px);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-md);
+}
+.edu-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(9px, 1.1vw, 11px);
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+.edu-grade::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pulse);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .edu-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .edu-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="main-nav">
+  <div class="nav-logo">[ ERP &middot; Integration Engineer ]</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Top</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Open navigation menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <div class="nav-drawer-inner">
+    <a href="#hero"  class="drawer-link">Top</a>
+    <a href="#expertise"  class="drawer-link">Expertise</a>
+    <a href="#experience" class="drawer-link">Experience</a>
+    <a href="#projects"   class="drawer-link">Projects</a>
+    <a href="#skills"     class="drawer-link">Skills</a>
+    <a href="#education"  class="drawer-link">Education</a>
+    <a href="#about"      class="drawer-link">About</a>
+    <a href="#resume"     class="drawer-link">Resume</a>
+    <a href="#contact"    class="drawer-link">Contact</a>
+  </div>
+</div>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div id="hero" class="hero">
+  <div class="hero-content">
+    <div class="hero-tag"><span class="live-dot"></span>Available for new engagements</div>
+    <h1>Integrating<br><em>Enterprise Systems</em><br>That Scale.</h1>
+    <p class="hero-sub">Integration Engineer transitioning into ERP Consulting &mdash; specialising in end-to-end implementation lifecycles, system configuration, data validation, and AP/financial process workflows across multi-system enterprise environments.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card"><div class="stat-num">25+</div><div class="stat-label">Client Implementations</div></div>
+    <div class="stat-card"><div class="stat-num">$300k+</div><div class="stat-label">Revenue Generated</div></div>
+    <div class="stat-card"><div class="stat-num">25%</div><div class="stat-label">Defect Reduction</div></div>
+    <div class="stat-card"><div class="stat-num">SQL &amp; ERP</div><div class="stat-label">Specialist</div></div>
+  </div>
+  <div class="hero-bg-shape" aria-hidden="true"></div>
+</div>
+
+<section id="expertise" class="border-top">
+  <div class="section-eyebrow reveal">Core Disciplines</div>
+  <h2 class="reveal">What I Do</h2>
+  <p class="section-desc reveal">End-to-end enterprise implementation delivery &mdash; from requirement gathering and system configuration to UAT, go-live support, and AP/financial process integration across multi-system environments.</p>
+  <div class="expertise-grid reveal">
+    <div class="expertise-item"><span class="expertise-icon">&#9881;</span><h3>ERP Implementation Lifecycle</h3><p>Full lifecycle delivery across requirement gathering, solution design, system configuration, testing, go-live, and hypercare support &mdash; managing 25+ client environments with structured SDLC methodology.</p></div>
+    <div class="expertise-item"><span class="expertise-icon">&#128260;</span><h3>Enterprise System Integration</h3><p>Connecting enterprise platforms via API and SFTP-based data exchange, enabling real-time interoperability across multi-system environments with JSON, XML, and CSV payloads.</p></div>
+    <div class="expertise-item"><span class="expertise-icon">&#128202;</span><h3>SQL &amp; Data Validation</h3><p>Writing and executing SQL queries for data analysis, root-cause investigation, and system configuration support. ETL pipeline design and data quality assurance for enterprise-grade accuracy.</p></div>
+    <div class="expertise-item"><span class="expertise-icon">&#128176;</span><h3>AP &amp; Financial Processes</h3><p>Exposure to post-service billing workflows, invoice data generation and transmission in JSON format, and financial process integration within enterprise software ecosystems.</p></div>
+    <div class="expertise-item"><span class="expertise-icon">&#128101;</span><h3>Client-Facing Delivery &amp; UAT</h3><p>Primary client contact for requirement discussions, business workflow analysis, UAT support, client shadow sessions, and stakeholder management across cross-functional teams.</p></div>
+    <div class="expertise-item"><span class="expertise-icon">&#128269;</span><h3>QA, Testing &amp; Production Support</h3><p>End-to-end testing, data validation, structured QA workflows, and post-go-live support &mdash; reducing defects by 25% and improving system stability across live enterprise environments.</p></div>
+  </div>
+</section>
+
+<section id="experience" class="border-top">
+  <div class="section-eyebrow reveal">Career History</div>
+  <h2 class="reveal">Experience</h2>
+  <p class="section-desc reveal">Integration &amp; implementation professional with hands-on experience across enterprise system delivery, data annotation, data science, and analytics &mdash; building toward an ERP Consulting career.</p>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-meta"><span class="timeline-period">Oct 2024 &mdash; Present</span><span class="timeline-location">&#128205; Hammersmith, UK</span></div>
+      <h3>Data Annotation Specialist</h3>
+      <div class="timeline-company">Sigma AI Data Ltd</div>
+      <div class="timeline-body">
+        <p>Processing high-volume datasets with structured annotation and classification techniques, ensuring data accuracy and strengthening data integrity pipelines transferable to enterprise data quality validation.</p>
+        <ul class="timeline-achievements">
+          <li>Processed 2,500+ records daily using structured annotation and classification techniques, ensuring high data accuracy and consistency across workflows.</li>
+          <li>Maintained an error rate below 5% through continuous data validation and quality checks, improving reliability of datasets used in downstream systems.</li>
+          <li>Improved dataset integrity by over 40% through systematic tagging and validation approaches, strengthening data quality and usability for analytical processes.</li>
+          <li>Supported efficient data processing pipelines by organising and standardising unstructured inputs into usable formats, enabling smoother data-driven workflows.</li>
+        </ul>
+        <div class="timeline-tags"><span class="tag">Data Annotation</span><span class="tag">Data Validation</span><span class="tag">Data Classification</span><span class="tag">Data Quality</span><span class="tag">Pipeline Processing</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta"><span class="timeline-period">Feb 2025 &mdash; Mar 2025</span><span class="timeline-location">&#128205; Remote, India</span></div>
+      <h3>Intern &mdash; Data Science</h3>
+      <div class="timeline-company">Prodigy InfoTech</div>
+      <div class="timeline-body">
+        <p>Built ETL pipelines and applied data science techniques to real-world datasets, demonstrating strong analytical and data processing capabilities relevant to enterprise data environments.</p>
+        <ul class="timeline-achievements">
+          <li>Built ETL pipelines to extract, transform, and load structured datasets, ensuring data integrity, accuracy, and consistency across multiple data sources.</li>
+          <li>Analysed large datasets using Python (Pandas, NumPy) to identify trends and patterns, supporting data-driven decision making.</li>
+          <li>Developed a Decision Tree model with 85% accuracy by cleaning and preparing datasets, demonstrating strong analytical and problem-solving skills.</li>
+          <li>Performed data cleaning, transformation, and validation to improve dataset usability, enabling more efficient data processing and reporting workflows.</li>
+        </ul>
+        <div class="timeline-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">ETL</span><span class="tag">Data Validation</span><span class="tag">Machine Learning</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta"><span class="timeline-period">Feb 2022 &mdash; Dec 2022</span><span class="timeline-location">&#128205; Hyderabad, India</span></div>
+      <h3>Implementation Engineer</h3>
+      <div class="timeline-company">Sutherland Healthcare Solutions</div>
+      <div class="timeline-body">
+        <p>Delivered end-to-end implementations across 25+ client environments, managing the full lifecycle including requirement gathering, solution design, configuration, testing, go-live, and hypercare support.</p>
+        <ul class="timeline-achievements">
+          <li>Delivered end-to-end implementations across 25+ client environments by managing requirement gathering, solution design, configuration, testing, go-live, and hypercare support.</li>
+          <li>Acted as primary client-facing contact, conducting requirement discussions, understanding business workflows, and aligning system configurations with client needs.</li>
+          <li>Wrote and executed SQL queries to analyse data, identify root causes of issues, and support system configuration, improving data accuracy and system reliability.</li>
+          <li>Led and supported UAT and client shadow sessions by validating end-to-end process flows and resolving gaps, ensuring successful system adoption.</li>
+          <li>Supported post-service billing workflows by generating and transmitting invoice data in JSON format, with cross-functional collaboration to resolve defects and manage risks.</li>
+        </ul>
+        <div class="timeline-tags"><span class="tag">System Integration</span><span class="tag">SQL</span><span class="tag">UAT</span><span class="tag">JSON / XML</span><span class="tag">SFTP / API</span><span class="tag">SDLC</span><span class="tag">Go-Live Support</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta"><span class="timeline-period">Apr 2021 &mdash; Jul 2021</span><span class="timeline-location">&#128205; Bangalore, India</span></div>
+      <h3>Data Analyst</h3>
+      <div class="timeline-company">Kantar Analytics Practice</div>
+      <div class="timeline-body">
+        <p>Analysed marketing and business performance data to identify trends and optimisation opportunities, collaborating with stakeholders to align analysis with business objectives.</p>
+        <ul class="timeline-achievements">
+          <li>Analysed marketing and business performance data to identify trends, contributing to sales growth of up to 12%.</li>
+          <li>Applied statistical techniques and advanced Excel modelling to improve KPI tracking, reporting accuracy, and business insights.</li>
+          <li>Generated actionable insights by evaluating campaign performance, enabling more effective business decision-making and strategy alignment.</li>
+          <li>Collaborated with stakeholders to understand business requirements and align analysis with objectives, improving cross-functional communication.</li>
+        </ul>
+        <div class="timeline-tags"><span class="tag">Data Analysis</span><span class="tag">Statistical Modelling</span><span class="tag">Excel</span><span class="tag">KPI Analysis</span><span class="tag">Stakeholder Management</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects" class="border-top">
+  <div class="section-eyebrow reveal">Selected Work</div>
+  <h2 class="reveal">Projects</h2>
+  <p class="section-desc reveal">A selection of enterprise integration and implementation challenges solved. Click any project to view full details.</p>
+  <div class="projects-list reveal">
+
+    <button class="project-row" data-project="0">
+      <div class="project-num">01</div>
+      <div class="project-info">
+        <h3>Enterprise System Implementation &amp; Integration</h3>
+        <p>Delivered system integration across 15+ client environments enabling real-time data exchange between enterprise platforms with seamless interoperability.</p>
+      </div>
+      <div class="project-tags"><span class="tag">SQL</span><span class="tag">Integration</span><span class="tag">UAT</span><span class="tag">SDLC</span></div>
+      <span class="project-arrow">&#8599;</span>
+    </button>
+
+    <button class="project-row" data-project="1">
+      <div class="project-num">02</div>
+      <div class="project-info">
+        <h3>Business Process Analysis &amp; Vendor Coordination</h3>
+        <p>Analysed business requirements and vendor specifications to design system workflows aligned with operational needs across clients, vendors, and internal teams.</p>
+      </div>
+      <div class="project-tags"><span class="tag">SQL</span><span class="tag">BPM</span><span class="tag">UAT</span><span class="tag">Vendor Mgmt</span></div>
+      <span class="project-arrow">&#8599;</span>
+    </button>
+
+    <button class="project-row" data-project="2">
+      <div class="project-num">03</div>
+      <div class="project-info">
+        <h3>Mirth Connect: Real-Time Data Pipeline</h3>
+        <p>Designed a Mirth Connect 4.5.2 integration hub for real-time data validation, XML/CSV/PDF transformation, channel routing, and enterprise-grade interoperability.</p>
+      </div>
+      <div class="project-tags"><span class="tag">Mirth Connect</span><span class="tag">XML/JSON</span><span class="tag">TCP/IP</span></div>
+      <span class="project-arrow">&#8599;</span>
+    </button>
+
+    <button class="project-row" data-project="3">
+      <div class="project-num">04</div>
+      <div class="project-info">
+        <h3>Data Pipeline &mdash; Quality Assurance &amp; Validation</h3>
+        <p>Strengthened data integrity pipelines achieving 98% transcription accuracy, processing 2,500 annotation files daily with rigorous quality checks.</p>
+      </div>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Data Quality</span><span class="tag">QA</span></div>
+      <span class="project-arrow">&#8599;</span>
+    </button>
+
+    <button class="project-row" data-project="4">
+      <div class="project-num">05</div>
+      <div class="project-info">
+        <h3>ETL &amp; ML Pipeline &mdash; Population Data Analysis</h3>
+        <p>Built end-to-end ETL and ML pipelines to analyse population distribution across 100+ countries, with a Decision Tree Classifier at 85% accuracy.</p>
+      </div>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">ML</span><span class="tag">ETL</span></div>
+      <span class="project-arrow">&#8599;</span>
+    </button>
+
+    <button class="project-row" data-project="5">
+      <div class="project-num">06</div>
+      <div class="project-info">
+        <h3>Marketing Mix Modelling &amp; Campaign Analytics</h3>
+        <p>Applied statistical analysis to improve Marketing Mix Model accuracy by 20%, optimising $500K in marketing ROI through data-driven KPI analysis.</p>
+      </div>
+      <div class="project-tags"><span class="tag">Excel</span><span class="tag">Statistics</span><span class="tag">KPI</span><span class="tag">Analytics</span></div>
+      <span class="project-arrow">&#8599;</span>
+    </button>
+
+  </div>
+</section>
+
+<!-- PROJECT MODAL OVERLAY -->
+<div class="proj-overlay" id="projOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+  <div class="proj-modal">
+    <div class="proj-modal-header">
+      <div>
+        <div class="proj-modal-num" id="projModalNum"></div>
+        <h2 class="proj-modal-title" id="projModalTitle"></h2>
+        <div class="proj-modal-company" id="projModalCompany"></div>
+      </div>
+      <button class="proj-modal-close" id="projModalClose" aria-label="Close project details">&times;</button>
+    </div>
+    <div class="proj-modal-body">
+      <div class="proj-modal-overview" id="projModalOverview"></div>
+      <div class="proj-modal-achievements">
+        <div class="proj-modal-section-label">Key Achievements</div>
+        <ul id="projModalAchievements"></ul>
+      </div>
+      <div class="proj-modal-tags" id="projModalTags"></div>
+    </div>
+  </div>
+</div>
+
+<section id="skills" class="border-top">
+  <div class="section-eyebrow reveal">Technical Proficiency</div>
+  <h2 class="reveal">Skills &amp; Tools</h2>
+  <div class="skills-wrapper">
+    <div class="reveal">
+      <div class="skill-category">
+        <h3>Core Competencies</h3>
+        <div class="skill-bars">
+          <div class="skill-bar-item"><div class="skill-bar-label"><span>End-to-End Implementation Lifecycle</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.95"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-label"><span>Enterprise System Integration</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.93"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-label"><span>SQL &amp; Data Analysis</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.90"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-label"><span>UAT &amp; QA Testing</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.88"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-label"><span>Client-Facing Delivery</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.87"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-label"><span>Python / ETL Pipelines</span><span>Proficient</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.78"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-category">
+        <h3>Technologies &amp; Platforms</h3>
+        <div class="tech-cloud">
+          <span class="tech-pill">SQL (Oracle)</span>
+          <span class="tech-pill">MySQL</span>
+          <span class="tech-pill">JSON / XML / CSV</span>
+          <span class="tech-pill">API / SFTP</span>
+          <span class="tech-pill">Mirth Connect</span>
+          <span class="tech-pill">Allscripts Interface Engine</span>
+          <span class="tech-pill">Python (Basic)</span>
+          <span class="tech-pill">JavaScript (Basic)</span>
+          <span class="tech-pill">Pandas / NumPy</span>
+          <span class="tech-pill">ETL Concepts</span>
+          <span class="tech-pill">Advanced Excel</span>
+          <span class="tech-pill">SDLC</span>
+          <span class="tech-pill">Business Process Mapping</span>
+          <span class="tech-pill">Workflow Automation</span>
+          <span class="tech-pill">Stakeholder Management</span>
+          <span class="tech-pill">Vendor Coordination</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="education" class="border-top">
+  <div class="section-eyebrow reveal">Academic Background</div>
+  <h2 class="reveal">Education</h2>
+  <p class="section-desc reveal">Postgraduate and undergraduate qualifications spanning data science, computer science, and technology across institutions in the UK and India.</p>
+  <div class="edu-grid">
+
+    <div class="edu-card featured reveal">
+      <div class="edu-degree-type">
+        Postgraduate
+        <span class="edu-degree-badge">MSc</span>
+      </div>
+      <h3>Master of Science in Data Science</h3>
+      <div class="edu-institution">Kingston University London</div>
+      <div class="edu-location">&#128205; London, UK</div>
+      <div class="edu-grade">Merit</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-degree-type">
+        Postgraduate
+        <span class="edu-degree-badge">PG Diploma</span>
+      </div>
+      <h3>Postgraduate Diploma in Data Science</h3>
+      <div class="edu-institution">International Institute of Information Technology</div>
+      <div class="edu-location">&#128205; Bangalore, India</div>
+      <div class="edu-grade">CGPA 3.29/4.0</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-degree-type">
+        Undergraduate
+        <span class="edu-degree-badge">BEng</span>
+      </div>
+      <h3>Bachelor of Engineering in Computer Science</h3>
+      <div class="edu-institution">NBN Sinhgad School of Engineering</div>
+      <div class="edu-location">&#128205; Pune, India</div>
+      <div class="edu-grade">CGPA 6.64/10.0</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="resume" class="border-top">
+  <div class="resume-wrapper">
+    <div class="resume-preview reveal">
+      <div class="resume-preview-header"><h3>Jay Thakur</h3><p>Integration Engineer &middot; ERP Consultant &middot; India</p></div>
+      <div class="resume-preview-body">
+        <div class="resume-section-mini"><h4>Experience</h4><div class="resume-line medium"></div><div class="resume-line short"></div><div class="resume-line medium"></div><div class="resume-line shorter"></div></div>
+        <div class="resume-section-mini"><h4>Skills</h4><div class="resume-line short"></div><div class="resume-line medium"></div><div class="resume-line shorter"></div></div>
+        <div class="resume-section-mini"><h4>Education</h4><div class="resume-line medium"></div><div class="resume-line shorter"></div></div>
+        <div class="resume-section-mini"><h4>Projects</h4><div class="resume-line short"></div><div class="resume-line shorter"></div></div>
+      </div>
+    </div>
+    <div class="resume-download-area reveal">
+      <div><div class="section-eyebrow">My Resume</div><h3>Download My Full<br><em style="font-style:italic;color:var(--accent)">Curriculum Vitae</em></h3></div>
+      <p>A comprehensive overview of my experience, skills, and project history in enterprise system integration and ERP implementation consulting.</p>
+      <div class="download-options">
+        <a href="JayThakur_ERP Consultant_Resume.pdf" download="JayThakur_ERP Consultant_Resume.pdf" class="download-btn"><div class="download-btn-icon pdf-icon">&#128196;</div><div class="download-btn-info"><strong>Download as PDF</strong><span>Best for sharing</span></div><span class="download-btn-arrow">&#8595;</span></a>
+        <a href="JayThakur_ERP Consultant_Resume.docx" download="JayThakur_ERP Consultant_Resume.docx" class="download-btn"><div class="download-btn-icon doc-icon">&#128221;</div><div class="download-btn-info"><strong>Download as Word (.docx)</strong><span>Editable format</span></div><span class="download-btn-arrow">&#8595;</span></a>
+      </div>
+      <div class="resume-last-updated">Last updated March 2026</div>
+    </div>
+  </div>
+</section>
+
+<div id="about">
+  <div class="about-visual reveal">
+    <div class="about-card-main">
+      <div class="avatar-placeholder">JT</div>
+      <h3>Jay Thakur</h3>
+      <div class="role-label">Integration Engineer &middot; ERP Consultant</div>
+      <div class="cert-badges">
+        <span class="cert-badge">Enterprise Integration</span>
+        <span class="cert-badge">Data Analyst</span>
+        <span class="cert-badge">SQL Specialist</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-eyebrow">About Me</div>
+    <h2>Engineering <em style="font-style:italic;color:var(--accent)">enterprise connectivity</em> that drives business.</h2>
+    <p>I&apos;m an Integration Engineer with <strong>hands-on experience delivering enterprise software implementations</strong> across 25+ client environments &mdash; from requirement gathering and system configuration to UAT, go-live, and hypercare support.</p>
+    <p>My work sits at the intersection of <strong>business process analysis, system integration, and client-facing delivery</strong>. I&apos;m transitioning into ERP Consulting by leveraging my implementation experience, SQL capabilities, and analytical background to support AP processes and enterprise software ecosystems.</p>
+    <p>Based in India, actively seeking opportunities globally. Passionate about <strong>end-to-end implementation excellence, data-driven decision making, and bridging the gap between business needs and technical solutions</strong>.</p>
+    <a href="#contact" class="btn-primary" style="margin-top:8px;">Work With Me &#8594;</a>
+  </div>
+</div>
+
+<div id="contact">
+  <div class="section-eyebrow reveal" style="justify-content:center;">Get In Touch</div>
+  <h2 class="reveal">Let&apos;s Build Something<br><em style="font-style:italic;color:var(--accent)">Meaningful</em></h2>
+  <p class="reveal">Whether you&apos;re implementing an ERP system, optimising AP processes, or need a technical integration lead &mdash; I&apos;d love to hear about your project.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:jaythakur32@gmail.com" class="btn-primary">jaythakur32@gmail.com</a>
+    <a href="https://www.linkedin.com/in/jaythakur37/" class="btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/JyThakur" class="btn-outline" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 &mdash; Integration Engineer, ERP Consultant</p>
+  <p>Built with care &middot; India</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var burger=document.getElementById('navBurger');
+  var drawer=document.getElementById('navDrawer');
+  var backdrop=document.getElementById('navBackdrop');
+  var open=false;
+  function openMenu(){
+    open=true;
+    burger.classList.add('is-open');
+    drawer.classList.add('is-open');
+    backdrop.classList.add('is-open');
+    burger.setAttribute('aria-expanded','true');
+    drawer.setAttribute('aria-hidden','false');
+  }
+  function closeMenu(){
+    open=false;
+    burger.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    backdrop.classList.remove('is-open');
+    burger.setAttribute('aria-expanded','false');
+    drawer.setAttribute('aria-hidden','true');
+  }
+  burger.addEventListener('click',function(e){
+    e.stopPropagation();
+    open ? closeMenu() : openMenu();
+  });
+  var links=drawer.querySelectorAll('.drawer-link');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',closeMenu);
+  }
+  backdrop.addEventListener('click',closeMenu);
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>768 && open){ closeMenu(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.keyCode===27) && open){ closeMenu(); }
+  });
+  var revEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry,i){
+        if(entry.isIntersecting){
+          entry.target.style.transitionDelay=(i*0.04)+'s';
+          entry.target.classList.add('visible');
+          ro.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.08});
+    revEls.forEach(function(el){ ro.observe(el); });
+  } else {
+    revEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+  var sbars=document.querySelectorAll('.skill-bars');
+  if('IntersectionObserver' in window){
+    var bo=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.querySelectorAll('.skill-bar-fill').forEach(function(bar){
+            bar.style.width=(parseFloat(bar.getAttribute('data-width'))*100)+'%';
+            bar.classList.add('animate');
+          });
+          bo.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.2});
+    sbars.forEach(function(sb){ bo.observe(sb); });
+  } else {
+    sbars.forEach(function(sb){
+      sb.querySelectorAll('.skill-bar-fill').forEach(function(bar){
+        bar.style.width=(parseFloat(bar.getAttribute('data-width'))*100)+'%';
+        bar.classList.add('animate');
+      });
+    });
+  }
+
+  /* ── Project modal ─────────────────────────────── */
+  var projects = [
+    {
+      num: '01',
+      title: 'Enterprise System Implementation & Integration',
+      company: 'Sutherland Healthcare Solutions · Implementation Engineer',
+      overview: 'Delivered system integration across 15+ client environments by enabling real-time data exchange between enterprise platforms, ensuring seamless data flow and system interoperability through structured SDLC methodology.',
+      achievements: [
+        'Delivered system integration across 15+ client environments enabling real-time data exchange between enterprise platforms.',
+        'Gathered and translated business requirements into functional system workflows and configuration logic, aligning solutions with operational needs.',
+        'Executed end-to-end testing and data validation across multiple system workflows, identifying gaps and ensuring data accuracy and process consistency.',
+        'Collaborated with clients and cross-functional teams to resolve integration issues and streamline workflows.',
+        'Reduced post-go-live defects by 25% through structured testing and validation approaches, improving system stability and implementation success.'
+      ],
+      tags: ['SQL', 'System Integration', 'Data Validation', 'UAT', 'Business Process Mapping', 'Requirement Analysis', 'SDLC']
+    },
+    {
+      num: '02',
+      title: 'Business Process Analysis & Vendor Coordination',
+      company: 'Sutherland Healthcare Solutions · Implementation Engineer',
+      overview: 'Analysed business requirements and vendor specifications to design system workflows aligned with operational needs, acting as the central coordination point between clients, vendors, and internal teams to resolve integration issues.',
+      achievements: [
+        'Analysed business requirements and vendor specifications to design system workflows aligned with operational needs.',
+        'Acted as a coordination point between clients, vendors, and internal teams to resolve system integration issues.',
+        'Conducted end-to-end testing and validation of system workflows to ensure accuracy and alignment with business requirements.',
+        'Maintained key SDLC artifacts including requirement documents, test cases, and validation reports.',
+        'Identified and addressed workflow gaps by working closely with stakeholders, ensuring smoother implementations and delivery efficiency.'
+      ],
+      tags: ['SQL', 'Requirement Analysis', 'Business Process Mapping', 'UAT', 'SDLC', 'Stakeholder Management', 'Vendor Coordination']
+    },
+    {
+      num: '03',
+      title: 'Mirth Connect 4.5.2: Real-Time Data Pipeline',
+      company: 'Independent Technical Project',
+      overview: 'Architected a centralised Mirth Connect 4.5.2 hub for real-time data validation, XML/CSV/PDF transformation, channel-to-channel routing, error recovery, and metadata filtering for enterprise-grade interoperability.',
+      achievements: [
+        'Designed and implemented real-time validation and routing of data messages across multiple enterprise systems.',
+        'Developed multiple integration channels using TCP Listener, File Reader/Writer, and Channel Writer connectors for seamless data flow.',
+        'Implemented data transformation workflows converting between XML, CSV, PDF, and JSON formats for various system requirements.',
+        'Built CSV conversion for billing system compatibility and PDF report generation for laboratory results.',
+        'Enabled channel-to-channel routing to support scalable and modular architecture.',
+        'Created custom metadata fields for enhanced dashboard filtering, search, and advanced message tracking.',
+        'Configured error handling with try-catch blocks, logging mechanisms, and reprocessing capabilities.',
+        'Developed rules and JavaScript filters for message validation, ensuring data integrity and compliance.',
+        'Set up scheduled polling using CRON and interval-based triggers for bulk file processing.'
+      ],
+      tags: ['Mirth Connect 4.5.2', 'JavaScript', 'XML', 'JSON', 'CSV', 'TCP/IP (LLP)', 'File Polling (CRON)', 'Custom Metadata', 'PDF Generation']
+    },
+    {
+      num: '04',
+      title: 'Data Pipeline — Quality Assurance & Validation',
+      company: 'Sigma AI Data Ltd · Data Annotation Specialist',
+      overview: 'Built and maintained data integrity pipelines for AI model training datasets, applying rigorous quality assurance techniques directly transferable to enterprise data quality validation standards.',
+      achievements: [
+        'Led live data interpretation using annotation systems, maintaining an error rate below 5%.',
+        'Enhanced dataset integrity for AI training, improving reliability by over 40% across projects.',
+        'Optimised audio annotation with data classification and tagging, processing 2,500 files daily.',
+        'Achieved 98% transcription accuracy, reducing project turnaround times by 30%.',
+        'Strengthened data integrity pipelines, directly transferable to enterprise data quality validation.'
+      ],
+      tags: ['Python', 'Data Annotation', 'Data Classification', 'Data Quality', 'QA', 'Pipeline Processing']
+    },
+    {
+      num: '05',
+      title: 'ETL & ML Pipeline — Population Data Analysis',
+      company: 'Prodigy InfoTech · Data Science Intern',
+      overview: 'Designed and executed end-to-end ETL and ML pipelines to analyse population distribution and predict behavioural outcomes, reinforcing the ability to support data-driven enterprise platforms.',
+      achievements: [
+        'Built ETL pipelines to extract, transform, and load structured datasets, ensuring data integrity and consistency across multiple sources.',
+        'Analysed datasets using Python, Pandas, and NumPy to identify trends across 100+ countries.',
+        'Developed a Decision Tree Classifier on demographic and behavioural data to predict customer purchases with 85% accuracy.',
+        'Performed data cleaning, transformation, and validation to improve dataset usability.',
+        'Demonstrated end-to-end pipeline skills reinforcing ability to support enterprise data platforms.'
+      ],
+      tags: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Decision Tree', 'ETL', 'Machine Learning']
+    },
+    {
+      num: '06',
+      title: 'Marketing Mix Modelling & Campaign Analytics',
+      company: 'Kantar Analytics Practice · Data Analyst',
+      overview: 'Applied advanced statistical analysis and data-driven insights to optimise marketing spend and campaign performance, delivering measurable improvements in ROI, sales, and brand awareness across multiple industries.',
+      achievements: [
+        'Analysed marketing campaigns using data assessment, increasing sales by 12% and 8% across industries.',
+        'Applied advanced Excel functions and statistical analysis to improve Marketing Mix Model accuracy by 20%.',
+        'Optimised marketing ROI by $500K through strategic budget reallocations based on identified KPIs.',
+        'Delivered actionable insights that enhanced strategic decision-making and boosted brand awareness by 15%.'
+      ],
+      tags: ['Excel', 'Statistical Analysis', 'Marketing Mix Model', 'KPI Analysis', 'Data Visualisation', 'Campaign Analytics', 'ROI Optimisation']
+    }
+  ];
+
+  var projOverlay  = document.getElementById('projOverlay');
+  var projClose    = document.getElementById('projModalClose');
+  var projNum      = document.getElementById('projModalNum');
+  var projTitle    = document.getElementById('projModalTitle');
+  var projCompany  = document.getElementById('projModalCompany');
+  var projOverview = document.getElementById('projModalOverview');
+  var projAchieves = document.getElementById('projModalAchievements');
+  var projTags     = document.getElementById('projModalTags');
+
+  function openProject(idx) {
+    var p = projects[idx];
+    projNum.textContent      = 'Project ' + p.num;
+    projTitle.textContent    = p.title;
+    projCompany.textContent  = p.company;
+    projOverview.textContent = p.overview;
+    projAchieves.innerHTML   = '';
+    p.achievements.forEach(function(a) {
+      var li = document.createElement('li');
+      li.textContent = a;
+      projAchieves.appendChild(li);
+    });
+    projTags.innerHTML = '';
+    p.tags.forEach(function(t) {
+      var span = document.createElement('span');
+      span.className   = 'tag';
+      span.textContent = t;
+      projTags.appendChild(span);
+    });
+    projOverlay.classList.add('is-open');
+    projOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    projClose.focus();
+  }
+
+  function closeProject() {
+    projOverlay.classList.remove('is-open');
+    projOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.project-row[data-project]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      openProject(parseInt(this.getAttribute('data-project'), 10));
+    });
+  });
+
+  projClose.addEventListener('click', closeProject);
+
+  projOverlay.addEventListener('click', function(e) {
+    if (e.target === projOverlay) closeProject();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if ((e.key === 'Escape' || e.keyCode === 27) && projOverlay.classList.contains('is-open')) {
+      closeProject();
+    }
+  });
+})();
+</script>
+</body>
+</html>
